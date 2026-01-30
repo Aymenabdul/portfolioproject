@@ -1,0 +1,264 @@
+/* Flight Path Design */
+.experience {
+    position: relative;
+    overflow: hidden;
+}
+
+.flight-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+}
+
+.flight-tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-6);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-family: var(--font-code);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.flight-tab.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-accent-primary);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(var(--color-accent-primary-rgb), 0.2);
+}
+
+.tab-marker {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 5px currentColor;
+}
+
+/* Flight Log Container */
+.flight-log-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-8) 0;
+}
+
+.flight-line-center {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 10%,
+            rgba(255, 255, 255, 0.1) 90%,
+            transparent 100%);
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.waypoints-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.waypoint-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.waypoint-row.align-left {
+    justify-content: flex-start;
+}
+
+.waypoint-row.align-right {
+    justify-content: flex-end;
+}
+
+/* Markers */
+.waypoint-marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.node-circle {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-bg-primary);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.theme-cyan .node-circle {
+    border-color: #22d3ee;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+}
+
+.theme-purple .node-circle {
+    border-color: #c084fc;
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.3);
+}
+
+.theme-amber .node-circle {
+    border-color: #fbbf24;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.node-core {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.node-connector {
+    position: absolute;
+    height: 2px;
+    width: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.align-left .node-connector {
+    left: 100%;
+}
+
+.align-right .node-connector {
+    right: 100%;
+}
+
+/* Waypoint Card */
+.waypoint-card {
+    width: 45%;
+    background: rgba(15, 15, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    position: relative;
+    transition: all 0.3s;
+}
+
+.waypoint-card:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 15, 20, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.theme-cyan.waypoint-card {
+    border-left: 2px solid #22d3ee;
+}
+
+.theme-purple.waypoint-card {
+    border-left: 2px solid #c084fc;
+}
+
+.theme-amber.waypoint-card {
+    border-left: 2px solid #fbbf24;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-code);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-3);
+    opacity: 0.7;
+}
+
+.waypoint-role {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+
+.waypoint-org {
+    font-size: var(--text-md);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--space-3) 0;
+}
+
+.waypoint-sector {
+    display: inline-block;
+    font-family: var(--font-code);
+    font-size: 9px;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-4);
+}
+
+.waypoint-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.waypoint-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tech-chip {
+    font-size: 10px;
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: var(--color-text-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .flight-line-center {
+        left: 20px;
+        transform: none;
+    }
+
+    .waypoint-marker {
+        left: 20px;
+        transform: translateX(-50%);
+    }
+
+    .waypoint-row {
+        justify-content: flex-end !important;
+    }
+
+    .waypoint-card {
+        width: 85%;
+    }
+
+    .node-connector {
+        width: 30px;
+        left: auto !important;
+        right: 100% !important;
+    }
+}

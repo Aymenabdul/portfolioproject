@@ -1,0 +1,550 @@
+/* Mission Log Design */
+.projects {
+    position: relative;
+    overflow: hidden;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-4);
+}
+
+.mission-card {
+    background: rgba(15, 15, 20, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    /* Angled bottom right corner */
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 20px),
+            calc(100% - 20px) 100%,
+            0 100%);
+}
+
+.mission-card:hover {
+    background: rgba(15, 15, 20, 0.7);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+.theme-cyan.mission-card {
+    --mission-color: #22d3ee;
+}
+
+.theme-purple.mission-card {
+    --mission-color: #c084fc;
+}
+
+.theme-amber.mission-card {
+    --mission-color: #fbbf24;
+}
+
+/* Corner Brackets */
+.card-corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    opacity: 0.3;
+}
+
+.mission-card:hover .card-corner {
+    opacity: 1;
+    border-color: var(--mission-color);
+    width: 15px;
+    height: 15px;
+}
+
+.corner-tl {
+    top: 0;
+    left: 0;
+    border-top: 1px solid;
+    border-left: 1px solid;
+}
+
+.corner-tr {
+    top: 0;
+    right: 0;
+    border-top: 1px solid;
+    border-right: 1px solid;
+}
+
+.corner-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom: 1px solid;
+    border-left: 1px solid;
+}
+
+.corner-br {
+    bottom: 20px;
+    right: 20px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+    display: none;
+    /* Hidden due to clip path */
+}
+
+/* Grid Overlay */
+.card-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+}
+
+.mission-card:hover .card-grid-overlay {
+    opacity: 1;
+    background-image:
+        linear-gradient(rgba(var(--mission-rgb), 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--mission-rgb), 0.1) 1px, transparent 1px);
+    animation: gridPulse 4s infinite linear;
+}
+
+/* Helper to get RGB values for rgba */
+.theme-cyan.mission-card {
+    --mission-color: #22d3ee;
+    --mission-rgb: 34, 211, 238;
+}
+
+.theme-purple.mission-card {
+    --mission-color: #c084fc;
+    --mission-rgb: 192, 132, 252;
+}
+
+.theme-amber.mission-card {
+    --mission-color: #fbbf24;
+    --mission-rgb: 251, 191, 36;
+}
+
+@keyframes gridPulse {
+    0% {
+        background-position: center 0px;
+    }
+
+    100% {
+        background-position: center 30px;
+    }
+}
+
+/* Header */
+.mission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.mission-id {
+    font-family: var(--font-code);
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.1em;
+}
+
+.mission-status {
+    font-family: var(--font-code);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+}
+
+.status-online {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+.status-beta {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+}
+
+.status-prototype {
+    color: #f472b6;
+    background: rgba(244, 114, 182, 0.1);
+}
+
+.status-blink {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: blink 1s infinite;
+}
+
+/* Visual Section */
+.mission-visual {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+    overflow: hidden;
+}
+
+.mission-scan-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    animation: spin linear infinite;
+}
+
+.ring-1 {
+    width: 120px;
+    height: 120px;
+    animation-duration: 20s;
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.ring-2 {
+    width: 90px;
+    height: 90px;
+    animation-duration: 10s;
+    animation-direction: reverse;
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent transparent rgba(255, 255, 255, 0.2) transparent;
+}
+
+.mission-card:hover .ring-1 {
+    border-color: rgba(var(--mission-rgb), 0.2);
+    box-shadow: 0 0 30px rgba(var(--mission-rgb), 0.1);
+}
+
+.mission-card:hover .ring-2 {
+    border-color: transparent transparent rgba(var(--mission-rgb), 0.6) transparent;
+}
+
+.mission-icon {
+    position: relative;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.5s ease;
+}
+
+.tech-icon {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+}
+
+.mission-card:hover .mission-icon {
+    color: #fff;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(var(--mission-rgb), 0.5));
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Content */
+.mission-content {
+    padding: var(--space-6);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.mission-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--mission-color);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+}
+
+.mission-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 var(--space-3) 0;
+}
+
+.mission-desc {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+    flex: 1;
+}
+
+.mission-tech-row {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.mission-tech-tag {
+    font-size: 9px;
+    padding: 4px 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-code);
+}
+
+/* Footer */
+.mission-footer {
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-code);
+    font-size: 10px;
+}
+
+.clearance-badge {
+    color: var(--color-text-tertiary);
+    opacity: 0.7;
+}
+
+.access-btn {
+    color: var(--mission-color);
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.mission-card:hover .access-btn {
+    transform: translateX(5px);
+    text-shadow: 0 0 5px var(--mission-color);
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.mission-modal {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(10, 10, 15, 0.95);
+    border: 1px solid var(--mission-color);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 0 50px -10px var(--mission-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: none;
+    border: none;
+    color: var(--color-text-tertiary);
+    font-size: var(--text-xl);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.modal-top-bar {
+    background: rgba(255, 255, 255, 0.03);
+    padding: var(--space-3) var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: var(--font-code);
+    font-size: 10px;
+    color: var(--mission-color);
+    letter-spacing: 0.1em;
+}
+
+.modal-content-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 400px;
+}
+
+.modal-visual-col {
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.02), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: var(--space-8);
+}
+
+.modal-icon-display {
+    font-size: 80px;
+    position: relative;
+}
+
+.modal-scanner {
+    position: absolute;
+    inset: -20px;
+    border: 2px solid var(--mission-color);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: ping 2s infinite;
+}
+
+@keyframes ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.modal-data-col {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin: 0 0 var(--space-2) 0;
+    color: #fff;
+}
+
+.modal-tags {
+    display: flex;
+    gap: var(--space-4);
+    font-family: var(--font-code);
+    font-size: 11px;
+    margin-bottom: var(--space-6);
+}
+
+.modal-type {
+    color: var(--mission-color);
+}
+
+.modal-status {
+    color: #fff;
+    opacity: 0.7;
+}
+
+.modal-description {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+    flex: 1;
+}
+
+.modal-tech-stack h4 {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-3);
+    letter-spacing: 0.1em;
+}
+
+.tech-stack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+}
+
+.modal-tech-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #e0e7ff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tech-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--mission-color);
+    border-radius: 50%;
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: auto;
+}
+
+.action-btn {
+    flex: 1;
+    padding: var(--space-3);
+    font-family: var(--font-code);
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.action-btn.primary {
+    background: var(--mission-color);
+    color: #000;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.action-btn.secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    .modal-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-visual-col {
+        height: 150px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+}

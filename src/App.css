@@ -1,0 +1,15 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+main {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* Background decorative elements */
+/* Background decorative elements removed for 3D view */
+.app::before {
+  display: none;
+}
